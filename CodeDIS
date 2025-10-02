@@ -1,1 +1,102 @@
-print("hello world"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-
+width, initial-scale=1.0">
+ <title>Dynamic Image Slider</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="slider">
+ <div class="slides">
+ <img src="https://picsum.photos/id/1015/800/400" 
+alt="Image 1">
+ <img src="https://picsum.photos/id/1016/800/400" 
+alt="Image 2">
+ <img src="https://picsum.photos/id/1018/800/400" 
+alt="Image 3">
+ <img src="https://picsum.photos/id/1020/800/400" 
+alt="Image 4">
+ </div>
+
+<!-- Navigation buttons -->
+ <button class="prev">&#10094;</button>
+ <button class="next">&#10095;</button>
+ </div>
+ <script src="script.js"></script>
+</body>
+</html>
+
+body {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ min-height: 100vh;
+ margin: 0;
+ background: #f3f3f3;
+}
+.slider {
+ position: relative;
+ width: 800px;
+ height: 400px;
+ overflow: hidden;
+ border-radius: 12px;
+ box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.slides {
+display: flex;
+ width: 100%;
+ transition: transform 0.5s ease-in-out;
+}
+.slides img {
+ width: 800px;
+ height: 400px;
+ object-fit: cover;
+}
+button.prev,
+button.next {
+ position: absolute;
+ top: 50%;
+ transform: translateY(-50%);
+ font-size: 2rem;
+ background: rgba(0,0,0,0.5);
+ color: white;
+ border: none;
+ cursor: pointer;
+ padding: 8px 12px;
+ border-radius: 50%;
+}
+button.prev { left: 15px; }
+button.next { right: 15px; }
+button:hover {
+ background: rgba(0,0,0,0.8);
+}
+const slides = document.querySelector('.slides');
+const images = document.querySelectorAll('.slides 
+img');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+let index = 0;
+// Show next slide
+function showNext() {
+ index++;
+ if (index >= images.length) index = 0;
+ updateSlide();
+}
+// Show previous slide
+function showPrev() {
+ index--;
+ if (index < 0) index = images.length - 1;
+ updateSlide();
+}
+// Update slide position
+function updateSlide() {
+ slides.style.transform = `translateX(-${index * 
+800}px)`;
+}
+// Auto slide every 3 seconds
+setInterval(showNext, 3000);
+// Button events
+next.addEventListener('click', showNext);
+prev.addEventListener('click', showPrev);
